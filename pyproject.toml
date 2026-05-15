@@ -1,0 +1,28 @@
+[project]
+name = "api-whatsapp"
+version = "1.0.0"
+description = "Serviço interno do ADV-CRM para integração com a Meta Cloud API (Embedded Signup)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]",
+    "uvicorn[standard]",
+    "httpx",
+    "supabase",
+    "pydantic-settings",
+    "pyjwt",
+    "python-dotenv",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.basedpyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
+include = ["app"]
+exclude = [".venv", "**/__pycache__"]
